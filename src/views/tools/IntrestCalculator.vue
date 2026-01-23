@@ -10,19 +10,19 @@
                 </div>
             </div>
 
-            <div class="px-8 py-4">
+            <div class="px-2 py-4">
 
                 <main>
-                    <div class="grid gap-6 lg:grid-cols-2">
+                    <div class="grid gap-6 md:grid-cols-2">
                         <!-- Inputs -->
-                        <section class="w-md">
+                        <section class="w-3sm p-4">
                             <h2 class="text-lg font-semibold">Inputs</h2>
 
                             <div class="mt-5 space-y-4">
 
-                                <div class="flex gap-4 flex-row">
+                                <div class="flex flex-col justify-between md:flex-row">
                                     <!-- Principal -->
-                                    <div>
+                                    <div class=" md:w-71">
                                         <label for="principal" class="text-sm font-medium">Principal Amount</label>
                                         <input id="principal" name="principal" v-model.number="principal" type="number"
                                             min="0" class="mt-2 w-full border-all px-4 py-2.5 outline-none"
@@ -30,7 +30,7 @@
                                     </div>
 
                                     <!-- Rate -->
-                                    <div class="mt-1">
+                                    <div class="mt-1 md:w-71">
                                         <div class="flex items-center justify-between gap-4">
                                             <label class="text-sm font-medium">IR (%)</label>
 
@@ -50,13 +50,16 @@
                                         </div>
 
                                         <!-- One rate -->
-                                        <input v-if="rateMode === 1" id="rate1-single" name="rate1"
-                                            v-model.number="rates[0]" type="number" min="0" step="0.01"
-                                            class="mt-2 w-full border-all px-4 py-2.5 outline-none"
-                                            placeholder="e.g. 8" />
+                                        <div v-if="rateMode === 1" class="">
+                                            <input id="rate1-single" name="rate1" v-model.number="rates[0]"
+                                                type="number" min="0" step="0.01"
+                                                class="mt-2 w-full border-all px-4 py-2.5 outline-none"
+                                                placeholder="e.g. 8" />
+                                        </div>
+
 
                                         <!-- Two rates -->
-                                        <div v-else class="mt-2 grid grid-cols-1 md:grid-cols-2 gap-3">
+                                        <div v-else class="mt-2 grid grid-cols-2 md:grid-cols-2 gap-3">
                                             <input id="rate1-two" name="rate1" v-model.number="rates[0]" type="number"
                                                 min="0" step="0.01" class="w-full border-all px-4 py-2.5 outline-none"
                                                 placeholder="e.g. 8" />
@@ -189,7 +192,7 @@
                         </section>
 
                         <!-- Results -->
-                        <section class="">
+                        <section class="p-4">
                             <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                                 <h2 class="text-lg font-semibold">Results</h2>
 
@@ -217,7 +220,7 @@
                             <div v-if="viewMode === 'summary'">
                                 <div v-if="interestList.details" v-for="detail in interestList.details">
                                     <p class="mt-4 text-xs text-gray-500 font-semibold"> At {{ detail.ir }}%</p>
-                                    <div class="mt-2 grid gap-4 sm:grid-cols-3">
+                                    <div class="mt-2 grid gap-4 md:grid-cols-3 grid-cols-2">
                                         <div class="border-all p-4">
                                             <p class="text-xs font-medium text-slate-500">Principal</p>
                                             <p class="mt-2 text-lg font-semibold">{{ detail.principal }}</p>
@@ -244,7 +247,9 @@
                             <div v-else class="mt-6">
                                 <div class="border-all p-4">
                                     <p class="text-sm font-semibold">Preview</p>
-                                    <iframe :src="pdfUrl" class="w-full h-[550px] mt-4 border-all"></iframe>
+
+                                    <iframe :src="pdfUrl" class=" h-[480px] mt-4 border-all"></iframe>
+
                                     <div class="mt-4 space-y-2">
                                         {{ apiError }}
                                     </div>
@@ -261,17 +266,6 @@
                             </div>
                         </section>
                     </div>
-
-                    <!-- API Note -->
-                    <section class="mt-8 border-all border-dashed border-slate-300 p-6">
-                        <h3 class="text-sm font-semibold text-slate-900">FastAPI Integration (Optional)</h3>
-                        <p class="mt-1 text-sm text-slate-600">
-                            You can connect this page to your FastAPI backend by sending the input values to an API
-                            endpoint
-                            like
-                            <span class="font-mono text-slate-900">/calculate</span> and returning the summary + report.
-                        </p>
-                    </section>
                 </main>
 
             </div>
