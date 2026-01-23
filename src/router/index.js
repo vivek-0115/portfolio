@@ -1,17 +1,28 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory } from "vue-router";
 
-// Lazy-loaded pages
-const Home = () => import('../views/HomeView.vue')
-const About = () => import('../views/AboutView.vue')
-
-const routes = [
-  { path: '/', name: 'home', component: Home },
-  { path: '/about', name: 'about', component: About },
-]
+const MainLayout = () => import("../views/MainLayout.vue");
+const InterestCalculator = () => import("../views/tools/IntrestCalculator.vue");
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
-  routes,
-})
+  history: createWebHistory(),
+  routes: [
+    {
+      path: "/",
+      component: MainLayout,
+      children: [
+        {
+          path: "",
+          name: "Portfolio",
+          component: { template: "<div></div>" }, // handled by v-if in layout
+        },
+        {
+          path: "tools/interest-calculator",
+          name: "Interest Calculator",
+          component: InterestCalculator,
+        },
+      ],
+    },
+  ],
+});
 
-export default router
+export default router;
