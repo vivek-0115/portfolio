@@ -9,6 +9,8 @@
 
   --background-color:var(--primary-white);
   --text-color:var(--primary-black);
+
+  color-scheme: light;
 }
 .dark{
   --primary-blue:#1F51FF;
@@ -16,6 +18,8 @@
 
   --background-color:var(--primary-black);
   --text-color:var(--primary-white);
+
+  color-scheme: dark;
 }
 
 html {

@@ -3,7 +3,7 @@ import { RouterView } from "vue-router";
 import { useMainStore } from "../stores/index.js";
 
 import { SunIcon, MoonIcon, Bars3Icon, XMarkIcon } from "@heroicons/vue/24/outline";
-import { ref, onMounted } from "vue";
+import { ref, onMounted, onBeforeUnmount } from "vue";
 
 import Home from "../views/HomeView.vue";
 import About from "../views/AboutView.vue";
@@ -34,10 +34,27 @@ const toggleTheme = (value) => {
   }
 };
 
+let systemMedia
+
+const onSystemThemeChange = (event) => {
+  if (localStorage.getItem("theme")) return
+  theme.value = event.matches ? "dark" : "light"
+  toggleTheme(theme.value)
+}
+
 onMounted(() => {
-  const saved = localStorage.getItem("theme") || "light";
-  toggleTheme(saved);
-});
+  systemMedia = window.matchMedia("(prefers-color-scheme: dark)")
+
+  const saved = localStorage.getItem("theme")
+  theme.value = saved || (systemMedia.matches ? "dark" : "light")
+  toggleTheme(theme.value)
+
+  systemMedia.addEventListener("change", onSystemThemeChange)
+})
+
+onBeforeUnmount(() => {
+  systemMedia?.removeEventListener("change", onSystemThemeChange)
+})
 </script>
 
 <template>
