@@ -15,14 +15,14 @@
                 <main>
                     <div class="grid gap-6 md:grid-cols-2">
                         <!-- Inputs -->
-                        <section class="w-3sm p-4">
+                        <section class="w-full p-4">
                             <h2 class="text-lg font-semibold">Inputs</h2>
 
                             <div class="mt-5 space-y-4">
 
                                 <div class="flex flex-col justify-between md:flex-row">
                                     <!-- Principal -->
-                                    <div class=" md:w-71">
+                                    <div class="md:w-1/2">
                                         <label for="principal" class="text-sm font-medium">Principal Amount</label>
                                         <input id="principal" name="principal" v-model.number="principal" type="number"
                                             min="0" class="mt-2 w-full border-all px-4 py-2.5 outline-none"
@@ -30,7 +30,7 @@
                                     </div>
 
                                     <!-- Rate -->
-                                    <div class="mt-1 md:w-71">
+                                    <div class="mt-1 md:w-1/2">
                                         <div class="flex items-center justify-between gap-4">
                                             <label class="text-sm font-medium">IR (%)</label>
 
