@@ -1,25 +1,31 @@
 {
-  "name": "portfolio",
+  "name": "vivek-kumar-portfolio",
   "private": true,
-  "version": "0.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "npm run typecheck && vite build && npm run build:ssr && node scripts/prerender.mjs",
+    "build:client": "vite build",
+    "build:ssr": "vite build --ssr src/entry-server.tsx --outDir .prerender",
     "preview": "vite preview"
   },
   "dependencies": {
-    "@heroicons/vue": "^2.2.0",
-    "@iconify/vue": "^5.0.0",
-    "@tailwindcss/vite": "^4.1.17",
-    "gsap": "^3.15.0",
-    "pinia": "^3.0.4",
-    "tailwindcss": "^4.1.17",
-    "vue": "^3.5.24",
-    "vue-router": "^4.6.3"
+    "lucide-react": "^0.511.0",
+    "motion": "^12.16.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.0.1",
-    "vite": "^7.2.4"
+    "@tailwindcss/vite": "^4.1.17",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^5.0.0",
+    "tailwindcss": "^4.1.17",
+    "typescript": "^5.8.3",
+    "vite": "^7.2.4",
+    "vitest": "^3.2.0"
   }
 }

@@ -1,0 +1,23 @@
+:root {
+  --dp-font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --dp-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --dp-font-serif: 'Instrument Serif', Georgia, serif;
+  --dp-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --dp-text-xs: clamp(0.72rem, 0.69rem + 0.14vw, 0.78rem);
+  --dp-text-sm: clamp(0.84rem, 0.8rem + 0.18vw, 0.92rem);
+  --dp-text-base: clamp(0.95rem, 0.9rem + 0.24vw, 1.05rem);
+  --dp-text-lg: clamp(1.1rem, 1.02rem + 0.4vw, 1.3rem);
+  --dp-text-xl: clamp(1.4rem, 1.2rem + 0.9vw, 2rem);
+  --dp-text-2xl: clamp(1.9rem, 1.45rem + 1.8vw, 3rem);
+  --dp-text-hero: clamp(2.8rem, 1.8rem + 4.4vw, 5.6rem);
+}
+
+.dp-font-display { font-family: var(--dp-font-display); }
+.dp-font-sans { font-family: var(--dp-font-sans); }
+.dp-font-serif { font-family: var(--dp-font-serif); }
+.dp-font-mono { font-family: var(--dp-font-mono); }
+
+.dp-text-hero { font-size: var(--dp-text-hero); }
+.dp-text-2xl { font-size: var(--dp-text-2xl); }
+.dp-text-xl { font-size: var(--dp-text-xl); }

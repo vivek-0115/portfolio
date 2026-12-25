@@ -1,0 +1,30 @@
+.dl-root {
+  background:
+    radial-gradient(ellipse 65% 50% at 74% 16%, rgba(139, 92, 246, 0.2), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 18% 42%, rgba(34, 211, 238, 0.11), transparent 60%),
+    radial-gradient(ellipse 40% 35% at 80% 80%, rgba(245, 158, 11, 0.08), transparent 60%),
+    #06070d;
+  color: #f1f5f9;
+}
+
+.dl-card {
+  background: rgba(13, 16, 28, 0.84);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  backdrop-filter: blur(10px);
+  transition:
+    transform 260ms var(--dp-ease-out),
+    border-color 220ms var(--dp-ease-out),
+    background-color 220ms var(--dp-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dl-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(34, 211, 238, 0.55);
+    background: rgba(17, 21, 36, 0.92);
+  }
+}
+
+.dl-layer-rail {
+  border-left: 1px solid rgba(139, 92, 246, 0.25);
+}

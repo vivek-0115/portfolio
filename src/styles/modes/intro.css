@@ -1,0 +1,24 @@
+.intro-root {
+  background:
+    radial-gradient(ellipse 68% 50% at 50% 0%, rgba(56, 189, 248, 0.12), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 85% 90%, rgba(124, 58, 237, 0.1), transparent 60%),
+    #04060b;
+  color: #f3f6fc;
+}
+
+.intro-mode-card {
+  background: rgba(11, 15, 28, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  transition:
+    border-color 220ms var(--p-ease-out),
+    transform 240ms var(--p-ease-out),
+    background-color 220ms var(--p-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .intro-mode-card:hover {
+    transform: translateY(-3px);
+    background: rgba(15, 20, 38, 0.92);
+  }
+}

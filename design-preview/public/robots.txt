@@ -1,0 +1,3 @@
+# Preview environment — block search indexing so prototypes never compete with production
+User-agent: *
+Disallow: /

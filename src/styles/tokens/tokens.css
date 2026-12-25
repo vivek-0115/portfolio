@@ -1,0 +1,15 @@
+:root {
+  --p-paper: #f6f6f2;
+  --p-cream: #f7f4ec;
+  --p-ink: #111318;
+  --p-obsidian: #06070d;
+  --p-cosmos: #050812;
+  --p-intro: #04060b;
+
+  --p-container: 1280px;
+  --p-gutter: clamp(1rem, 3vw, 2.5rem);
+
+  --p-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --p-ease-inout: cubic-bezier(0.77, 0, 0.175, 1);
+  --p-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}

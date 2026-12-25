@@ -1,0 +1,15 @@
+/* Shared reference breakpoints matching Tailwind v4 defaults */
+:root {
+  --dp-bp-sm: 640px;
+  --dp-bp-md: 768px;
+  --dp-bp-lg: 1024px;
+  --dp-bp-xl: 1280px;
+  --dp-bp-2xl: 1536px;
+}
+
+.dp-container {
+  width: 100%;
+  max-width: var(--dp-container);
+  margin-inline: auto;
+  padding-inline: var(--dp-gutter);
+}

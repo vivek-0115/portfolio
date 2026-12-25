@@ -1,0 +1,62 @@
+.gi-root {
+  --gi-bg: #f7f4ec;
+  --gi-fg: #121212;
+  --gi-surface: rgba(255, 255, 255, 0.72);
+  --gi-border: rgba(18, 18, 18, 0.14);
+  --gi-muted: #52525b;
+  --gi-accent: #2563eb;
+  background-color: var(--gi-bg);
+  color: var(--gi-fg);
+  transition: background-color 260ms var(--dp-ease-out), color 260ms var(--dp-ease-out);
+}
+
+.gi-root.gi-dark {
+  --gi-bg: #0f1014;
+  --gi-fg: #f7f4ec;
+  --gi-surface: rgba(24, 25, 34, 0.72);
+  --gi-border: rgba(247, 244, 236, 0.15);
+  --gi-muted: #a1a1aa;
+  --gi-accent: #60a5fa;
+}
+
+.gi-frame {
+  border-color: var(--gi-border);
+}
+
+.gi-surface {
+  background-color: var(--gi-surface);
+  border-color: var(--gi-border);
+}
+
+.gi-muted {
+  color: var(--gi-muted);
+}
+
+/* Smoothly evolving gradient field (transform + opacity only) */
+.gi-field-orb {
+  will-change: transform, opacity;
+  animation: gi-drift 16s ease-in-out infinite;
+}
+
+.gi-field-orb-alt {
+  will-change: transform, opacity;
+  animation: gi-drift 20s ease-in-out infinite reverse;
+}
+
+@keyframes gi-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(26px, -18px, 0) scale(1.08);
+    opacity: 0.92;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gi-field-orb,
+  .gi-field-orb-alt {
+    animation: none;
+  }
+}

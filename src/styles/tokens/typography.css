@@ -1,0 +1,19 @@
+:root {
+  --p-font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --p-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --p-font-serif: 'Instrument Serif', Georgia, serif;
+  --p-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --p-text-hero: clamp(2.15rem, 1.45rem + 4.4vw, 5.75rem);
+  --p-text-2xl: clamp(1.65rem, 1.3rem + 1.8vw, 3.1rem);
+  --p-text-xl: clamp(1.25rem, 1.1rem + 0.9vw, 2rem);
+}
+
+.p-font-display { font-family: var(--p-font-display); }
+.p-font-sans { font-family: var(--p-font-sans); }
+.p-font-serif { font-family: var(--p-font-serif); }
+.p-font-mono { font-family: var(--p-font-mono); }
+
+.p-text-hero { font-size: var(--p-text-hero); }
+.p-text-2xl { font-size: var(--p-text-2xl); }
+.p-text-xl { font-size: var(--p-text-xl); }
